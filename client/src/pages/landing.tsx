@@ -27,14 +27,27 @@ export default function LandingPage() {
 
   const waitlistMutation = useMutation({
     mutationFn: async (email: string) => {
-      return apiRequest("POST", "/api/waitlist", { email });
+      const res = await apiRequest("POST", "/api/waitlist", { email });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || "Failed to join waitlist");
+      }
+      return res.json();
     },
     onSuccess: () => {
-      toast({ title: "You're on the list!", description: "We'll notify you when FlowPulse launches." });
+      toast({ 
+        title: "You're on the list!", 
+        description: "We'll notify you when FlowPulse launches.",
+        className: "bg-emerald-500/10 border-emerald-500/20 text-emerald-50"
+      });
       setEmail("");
     },
-    onError: () => {
-      toast({ title: "Already registered", description: "This email is already on the waitlist.", variant: "destructive" });
+    onError: (error: Error) => {
+      toast({ 
+        title: "Signup status", 
+        description: error.message, 
+        variant: "destructive" 
+      });
     },
   });
 
@@ -47,6 +60,11 @@ export default function LandingPage() {
 
   return (
     <div className="text-slate-100">
+      <title>FlowPulse - AI-Driven Autonomous Social Media Posting</title>
+      <meta name="description" content="FlowPulse automatically detects content gaps and generates on-brand posts across all your social channels. Never go dark again with our AI decision engine." />
+      <meta property="og:title" content="FlowPulse - AI Autonomous Social Media" />
+      <meta property="og:description" content="Automatically fill your content calendar with AI-driven posting that mirrors your brand voice." />
+      <meta property="og:type" content="website" />
       <header className="fixed top-0 inset-x-0 z-40 nav-blur">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
@@ -63,10 +81,10 @@ export default function LandingPage() {
               <a href="#demo" className="text-slate-300 hover:text-white transition" data-testid="link-demo">Live demo</a>
             </nav>
             <div className="flex items-center gap-3">
-              <button className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full border border-slate-600/80 text-xs font-medium text-slate-200 hover:bg-slate-800/80 transition" data-testid="button-login">
+              <button className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full border border-slate-600/80 text-xs font-medium text-slate-200 hover:bg-slate-800/80 hover-elevate active-elevate-2 transition" data-testid="button-login">
                 Log in
               </button>
-              <a href="#demo" className="btn-gradient text-xs sm:text-sm font-semibold text-slate-900 rounded-full px-4 py-2 shadow-lg flex items-center gap-1.5" data-testid="link-start-free">
+              <a href="#demo" className="btn-gradient text-xs sm:text-sm font-semibold text-slate-900 rounded-full px-4 py-2 shadow-lg flex items-center gap-1.5 hover-elevate active-elevate-2 transition-all" data-testid="link-start-free">
                 <span>Start free</span>
                 <span className="text-xs bg-black/10 rounded-full px-1.5 py-0.5">60s setup</span>
               </a>
@@ -110,11 +128,11 @@ export default function LandingPage() {
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
                   <div className="flex flex-wrap gap-2 items-stretch">
-                    <a href="#demo" className="btn-gradient text-sm font-semibold text-slate-900 rounded-full px-5 py-2.5 shadow-lg flex items-center gap-2" data-testid="button-connect-socials">
+                    <a href="#demo" className="btn-gradient text-sm font-semibold text-slate-900 rounded-full px-5 py-2.5 shadow-lg flex items-center gap-2 hover-elevate active-elevate-2 transition-all" data-testid="button-connect-socials">
                       <span>Connect your socials</span>
                       <span className="text-xs bg-black/10 rounded-full px-2 py-0.5">Free 14-day trial</span>
                     </a>
-                    <button className="px-4 py-2.5 rounded-full border border-slate-600/80 text-sm font-medium text-slate-200 hover:bg-slate-900/80 transition" data-testid="button-watch-demo">
+                    <button className="px-4 py-2.5 rounded-full border border-slate-600/80 text-sm font-medium text-slate-200 hover:bg-slate-900/80 hover-elevate active-elevate-2 transition" data-testid="button-watch-demo">
                       Watch 2-min demo
                     </button>
                   </div>
@@ -475,7 +493,7 @@ export default function LandingPage() {
                       Priority support
                     </li>
                   </ul>
-                  <button className="w-full btn-gradient text-sm font-semibold text-slate-900 rounded-full px-4 py-2 shadow-lg" data-testid="button-start-pro-trial">
+                  <button className="w-full btn-gradient text-sm font-semibold text-slate-900 rounded-full px-4 py-2 shadow-lg hover-elevate active-elevate-2 transition-all" data-testid="button-start-pro-trial">
                     Start 14-day free trial
                   </button>
                 </div>
@@ -536,14 +554,14 @@ export default function LandingPage() {
                     placeholder="Enter your email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1 input-base rounded-full px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500"
+                    className="flex-1 bg-slate-900/50 border border-slate-700/80 rounded-full px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 transition-all"
                     required
                     data-testid="input-waitlist-email"
                   />
                   <button
                     type="submit"
                     disabled={waitlistMutation.isPending}
-                    className="btn-gradient text-sm font-semibold text-slate-900 rounded-full px-5 py-2.5 shadow-lg disabled:opacity-50"
+                    className="btn-gradient text-sm font-semibold text-slate-900 rounded-full px-5 py-2.5 shadow-lg hover-elevate active-elevate-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     data-testid="button-join-waitlist"
                   >
                     {waitlistMutation.isPending ? "Joining..." : "Join waitlist"}
